@@ -1,0 +1,76 @@
+{% extends "eventos/base.html" %}
+
+{% block title %}
+Registrar Evento
+{% endblock %}
+
+{% block content %}
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <h2 class="card-title mb-4">Registrar un Nuevo Evento</h2>
+
+        <form method="post" id="evento-form">
+            {% csrf_token %}
+
+            <!-- Información del Evento -->
+            <h4 class="mb-3">Información del Evento</h4>
+            {% for field in evento_form %}
+                <div class="mb-3">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger small">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <!-- Participantes -->
+            <h4 class="mb-3">Participantes</h4>
+            {{ formset.management_form }}
+            <div id="formset-container">
+                {% for form in formset %}
+                    <div class="border p-3 mb-3 rounded formset-form">
+                        {% for field in form %}
+                            <div class="mb-3">
+                                {{ field.label_tag }}
+                                {{ field }}
+                                {% if field.errors %}
+                                    <div class="text-danger small">{{ field.errors }}</div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <button type="button" id="add-participante" class="btn btn-secondary mb-3">
+                Agregar Participante
+            </button>
+            <br>
+            <button type="submit" class="btn btn-primary">Registrar Evento</button>
+        </form>
+    </div>
+</div>
+
+<!-- Script para clonar formularios de participantes -->
+<script>
+const addButton = document.getElementById('add-participante');
+const container = document.getElementById('formset-container');
+
+let totalForms = parseInt(document.getElementById('id_form-TOTAL_FORMS').value);
+
+addButton.addEventListener('click', () => {
+    const newForm = container.children[0].cloneNode(true);
+    const regex = new RegExp(`form-(\\d+)-`, 'g');
+    newForm.innerHTML = newForm.innerHTML.replace(regex, `form-${totalForms}-`);
+
+    // Limpiar valores de los inputs
+    const inputs = newForm.querySelectorAll('input');
+    inputs.forEach(input => input.value = '');
+
+    container.appendChild(newForm);
+    totalForms += 1;
+    document.getElementById('id_form-TOTAL_FORMS').value = totalForms;
+});
+</script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "eventos/base.html" %}
+
+{% block title %}
+Registro Exitoso
+{% endblock %}
+
+{% block content %}
+<div class="alert alert-success mt-4">
+    <h4 class="alert-heading">
+        Evento "{{ evento.nombre }}" registrado con éxito!
+    </h4>
+    <p><strong>Fecha:</strong> {{ evento.fecha }}</p>
+    <p><strong>Ubicación:</strong> {{ evento.ubicacion }}</p>
+    <hr>
+    <p><strong>Participantes:</strong></p>
+    <ul class="list-group">
+        {% for participante in evento.participantes.all %}
+            <li class="list-group-item">{{ participante.nombre }} - {{ participante.correo }}</li>
+        {% endfor %}
+    </ul>
+</div>
+<a href="{% url 'registrar_evento' %}" class="btn btn-primary mt-3">
+    Registrar otro evento
+</a>
+{% endblock %}

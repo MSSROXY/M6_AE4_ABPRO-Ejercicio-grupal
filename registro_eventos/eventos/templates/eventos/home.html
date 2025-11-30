@@ -1,0 +1,15 @@
+{% extends "eventos/base.html" %}
+
+{% block title %}
+Inicio
+{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+  <h1 class="mb-4">Bienvenido a la App de Registro de Eventos</h1>
+  <p class="lead mb-4">
+    Registra tus eventos y participantes de manera fácil y rápida.
+  </p>
+  <a href="{% url 'registrar_evento' %}" class="btn btn-success btn-lg">Registrar un Evento</a>
+</div>
+{% endblock %}
